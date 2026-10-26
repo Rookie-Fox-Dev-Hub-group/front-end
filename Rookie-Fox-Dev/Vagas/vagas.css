@@ -1,0 +1,519 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Corpo */
+body {
+  min-height: 100vh;
+  padding-top: 90px;
+  color: #f7f7fb;
+  font-family: 'Space Grotesk', sans-serif;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(255, 255, 255, 0.2), transparent 30%),
+    linear-gradient(135deg, #5869e8 0%, #8c4ccd 100%);
+}
+
+/* Formularios */
+button,
+input,
+select {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Barra Superior */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 40px;
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Logo */
+.logo {
+  min-width: 240px;
+  color: #fff;
+  font-family: 'Protest Guerrilla', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+
+/* Menu Superior */
+.menu {
+  min-width: 240px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* Botoes de Navegacao */
+.btn-nav,
+.menu-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-nav {
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  font-family: "Arial Black", Gadget, sans-serif;
+  font-size: 14px;
+  letter-spacing: 1px;
+  word-spacing: 1px;
+  text-decoration: none;
+}
+
+.btn-nav:hover,
+.menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+}
+
+/* Caixa de Busca */
+.search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-box input {
+  width: 100%;
+  max-width: 500px;
+  padding: 14px 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  color: #fff;
+  font-size: 0.95rem;
+  backdrop-filter: blur(10px);
+  outline: none;
+  transition: 0.2s;
+}
+
+.search-box input::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.search-box input:focus {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* Botao Menu */
+.menu-toggle {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  font-size: 1.2rem;
+}
+
+/* Menu Lateral */
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: -300px;
+  z-index: 6000;
+  width: 280px;
+  height: 100vh;
+  padding: 25px 20px;
+  background: rgba(20, 20, 40, 0.96);
+  backdrop-filter: blur(14px);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  transition: 0.3s;
+}
+
+.side-menu.active {
+  left: 0;
+}
+
+.side-menu h2 {
+  margin-bottom: 25px;
+  color: #fff;
+  text-align: center;
+}
+
+.side-menu button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.side-menu button i {
+  width: 20px;
+  text-align: center;
+}
+
+.side-menu button:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateX(4px);
+}
+
+.side-menu .active-menu {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Overlay do Menu Lateral */
+.side-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5500;
+  display: none;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.side-overlay.active {
+  display: block;
+}
+
+/* Pagina de Vagas */
+.vagas-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 45px 28px 70px;
+}
+
+/* Cabecalho da Pagina */
+.page-heading {
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: #ffe082;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.page-heading h2 {
+  margin-bottom: 10px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+}
+
+.page-heading p {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Area de Filtros */
+.filters-area {
+  display: flex;
+  align-items: flex-end;
+  gap: 25px;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: rgba(21, 22, 55, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-group label {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.filter {
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.filter:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.filter.active {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.filter-group select {
+  min-width: 180px;
+  padding: 10px 13px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 0.8rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.filter-group select option {
+  background: #242644;
+  color: #fff;
+}
+
+/* Grid de Vagas */
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* Card de Vaga */
+.job-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+  padding: 22px;
+  background: rgba(21, 22, 55, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.job-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-3px);
+}
+
+.job-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  color: #ffe082;
+  font-size: 1.2rem;
+}
+
+.job-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.job-meta span {
+  color: #ffe082;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.job-meta small {
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.68rem;
+}
+
+.job-card h3 {
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+  word-break: break-word;
+}
+
+.job-project {
+  margin-bottom: 13px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.78rem;
+}
+
+.job-description {
+  margin-bottom: 18px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.83rem;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.job-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: auto;
+}
+
+.job-tag {
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.68rem;
+}
+
+.job-card footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.job-card footer span {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.73rem;
+}
+
+.job-card footer strong {
+  color: #fff;
+  font-size: 0.75rem;
+}
+
+/* Estado Vazio */
+.empty-state {
+  display: none;
+  padding: 60px 20px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Responsividade - 1000px */
+@media (max-width: 1000px) {
+  .jobs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filters-area {
+    flex-wrap: wrap;
+  }
+}
+
+/* Responsividade - 850px */
+@media (max-width: 850px) {
+  .topbar {
+    padding: 16px 20px;
+  }
+
+  .logo {
+    display: none;
+  }
+
+  .menu {
+    min-width: auto;
+  }
+
+  .filters-area {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filter-group {
+    width: 100%;
+  }
+
+  .filter-buttons {
+    flex-wrap: wrap;
+  }
+
+  .filter-group select {
+    width: 100%;
+  }
+}
+
+/* Responsividade - 520px */
+@media (max-width: 520px) {
+  body {
+    padding-top: 78px;
+  }
+
+  .topbar {
+    gap: 10px;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  .search-box input {
+    padding: 12px 12px 12px 20px;
+  }
+
+  .vagas-page {
+    padding: 38px 18px;
+  }
+
+  .filters-area {
+    padding: 18px;
+  }
+
+  .jobs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-buttons {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .filter {
+    width: 100%;
+  }
+}
+
+/* Responsividade - 400px */
+@media (max-width: 400px) {
+  .vagas-page {
+    padding: 30px 15px;
+  }
+
+  .page-heading h2 {
+    font-size: 2rem;
+  }
+}

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Projetos da Comunidade - Rookie Fox Dev Hub</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Protest+Guerrilla&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="comunidade.css">
+
+<script defer src="comunidade.js"></script>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+<button
+    class="menu-toggle"
+    onclick="openSideMenu()">
+
+    <i class="fa-solid fa-bars"></i>
+
+</button>
+
+<h1 class="logo">
+    ROOKIE FOX DEV HUB
+</h1>
+
+<div class="search-box">
+
+    <input
+        type="text"
+        id="pesquisaProjetos"
+        placeholder="Pesquisar projetos...">
+
+</div>
+
+<nav class="menu">
+
+    <!-- <button
+        class="btn-nav"
+        onclick="window.location.href='../../SistemadeAmigos/amigos.html'">
+
+        Amigos
+
+    </button> -->
+
+    <button
+        class="btn-nav"
+        onclick="window.location.href='../ProjetosMain/projetos.html'">
+
+        Projetos
+
+    </button>
+
+    <button
+        class="btn-nav"
+        onclick="window.location.href='../../Perfil/PerfilUser/perfil.html'">
+
+        Perfil
+
+    </button>
+
+</nav>
+
+</header>
+
+<!-- Menu lateral -->
+
+<div
+    id="sideMenu"
+    class="side-menu">
+
+<h2>
+    Menu
+</h2>
+
+<button
+    onclick="window.location.href='../../Usuario/user.html'">
+
+    <i class="fa-solid fa-users"></i>
+
+    Usuários
+
+</button>
+
+<button
+    onclick="window.location.href='../../Perfil/PerfilUser/perfil.html'">
+
+    <i class="fa-solid fa-user"></i>
+
+    Perfil
+
+</button>
+
+<button
+    onclick="window.location.href='../../SistemadeAmigos/amigos.html'">
+
+    <i class="fa-solid fa-user-group"></i>
+
+    Amigos
+
+</button>
+
+<!-- <button
+    onclick="window.location.href='../../Rank/rank.html'">
+
+    <i class="fa-solid fa-trophy"></i>
+
+    Rank
+
+</button> -->
+
+<button
+    onclick="window.location.href='../ProjetosMain/projetos.html'">
+
+    <i class="fa-solid fa-folder"></i>
+
+    Projetos
+
+</button>
+
+<button onclick="window.location.href='../../../Profissionais/profissionais.html'">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Profissionais
+        
+    </button>
+
+<button
+    class="active-menu">
+
+    <i class="fa-solid fa-globe"></i>
+
+    Projetos da Comunidade
+
+</button>
+
+<button onclick="window.location.href='../../Vagas/vagas.html'">
+    <i class="fa-solid fa-briefcase"></i>
+    Vagas
+</button>
+
+<button
+    onclick="window.location.href='../../Login/index.html'">
+
+    <i class="fa-solid fa-right-from-bracket"></i>
+
+    Sair
+
+</button>
+
+</div>
+
+<div
+    id="sideOverlay"
+    class="side-overlay"
+    onclick="closeSideMenu()">
+</div>
+
+<!-- Conteúdo -->
+
+<main class="community-page">
+
+<section class="community-header">
+
+    <span class="community-badge">
+        <i class="fa-solid fa-globe"></i>
+        Comunidade
+    </span>
+
+    <h2>
+        Projetos da Comunidade
+    </h2>
+
+    <p>
+        Descubra projetos criados pelos desenvolvedores da Rookie Fox Dev Hub.
+    </p>
+
+</section>
+
+<div class="community-filters">
+
+    <button
+        class="filter-btn active"
+        data-filter="todos">
+
+        Todos
+
+    </button>
+
+    <button
+        class="filter-btn"
+        data-filter="recentes">
+
+        Mais recentes
+
+    </button>
+
+    <button
+        class="filter-btn"
+        data-filter="curtidos">
+
+        Mais curtidos
+
+    </button>
+
+</div>
+
+<section
+    id="projetosComunidade"
+    class="projects-grid">
+</section>
+
+<section
+    id="estadoVazio"
+    class="empty-state">
+
+    <i class="fa-solid fa-folder-open"></i>
+
+    <h3>
+        Nenhum projeto encontrado
+    </h3>
+
+    <p>
+        Ainda não existem projetos publicados pela comunidade.
+    </p>
+
+</section>
+
+</main>
+
+<!-- Modal de comentários -->
+
+<div
+    id="commentsModal"
+    class="modal">
+
+<div class="modal-content">
+
+    <button
+        class="modal-close"
+        onclick="fecharComentarios()">
+
+        <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+    <h2>
+        Comentários
+    </h2>
+
+    <div
+        id="comentariosLista"
+        class="comments-list">
+    </div>
+
+    <div class="comment-form">
+
+        <textarea
+            id="comentarioTexto"
+            placeholder="Escreva um comentário..."
+            maxlength="300">
+        </textarea>
+
+        <button
+            id="btnEnviarComentario"
+            class="btn-primary">
+
+            <i class="fa-solid fa-paper-plane"></i>
+
+            Comentar
+
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- Modal de denúncia -->
+
+<div
+    id="reportModal"
+    class="modal">
+
+<div class="modal-content report-content">
+
+    <button
+        class="modal-close"
+        onclick="fecharDenuncia()">
+
+        <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+    <h2>
+        Denunciar projeto
+    </h2>
+
+    <p>
+        Selecione o motivo da denúncia:
+    </p>
+
+    <div class="report-options">
+
+        <button data-motivo="Conteúdo impróprio">
+            Conteúdo impróprio
+        </button>
+
+        <button data-motivo="Spam">
+            Spam
+        </button>
+
+        <button data-motivo="Plágio">
+            Plágio
+        </button>
+
+        <button data-motivo="Conteúdo ofensivo">
+            Conteúdo ofensivo
+        </button>
+
+        <button data-motivo="Outro">
+            Outro
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

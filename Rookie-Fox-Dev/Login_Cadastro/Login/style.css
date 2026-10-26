@@ -1,0 +1,260 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fontes */
+
+.ultra-regular {
+    font-family: "Ultra", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.emblema-one-regular {
+    font-family: "Emblema One", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.kenia-regular {
+    font-family: "Kenia", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.palette-mosaic-regular {
+    font-family: "Palette Mosaic", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.protest-guerrilla-regular {
+    font-family: "Protest Guerrilla", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.space-grotesk-regular {
+    font-family: "Space Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.vast-shadow-regular {
+    font-family: "Vast Shadow", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* Página */
+
+body {
+    font-family: 'Arial', sans-serif;
+
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+/* Link de cadastro */
+
+.cadastro-link {
+    text-align: center;
+
+    margin-top: 20px;
+
+    color: rgba(255, 255, 255, 0.9);
+
+    font-size: 14px;
+}
+
+.cadastro-link a {
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-weight: bold;
+}
+
+.cadastro-link a:hover {
+    text-decoration: underline;
+}
+
+/* Container */
+
+.container {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+
+    max-width: 400px;
+}
+
+/* Título */
+
+.header-title {
+    text-align: center;
+
+    width: 100%;
+
+    margin-bottom: 20px;
+}
+
+.header-title h1 {
+    color: hsl(0, 0%, 100%);
+
+    font-size: 60px;
+
+    font-weight: bold;
+
+    text-shadow:
+        0 0 30px rgba(102, 126, 234, 0.8),
+        0 0 60px rgba(102, 126, 234, 0.4);
+
+    letter-spacing: 3px;
+
+    margin: 0;
+}
+
+/* Caixa de login */
+
+.login-box {
+    background: rgba(255, 255, 255, 0.15);
+
+    backdrop-filter: blur(10px);
+
+    padding: 40px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    width: 100%;
+
+    max-width: 400px;
+
+    margin-top: 40px;
+}
+
+/* Formulário */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #ffffff;
+
+    font-weight: bold;
+
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+
+    border-radius: 5px;
+
+    font-size: 14px;
+
+    transition: border-color 0.3s;
+
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.form-group input:focus {
+    outline: none;
+
+    border-color: #667eea;
+
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+}
+
+/* Botão de login */
+
+.btn-login {
+    width: 100%;
+
+    padding: 12px;
+
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+    color: white;
+
+    border: none;
+
+    border-radius: 5px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    margin-top: 10px;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+}
+
+/* Link de cadastro alternativo */
+
+.signup-link {
+    text-align: center;
+
+    margin-top: 20px;
+
+    color: rgba(255, 255, 255, 0.9);
+
+    font-size: 14px;
+}
+
+.signup-link a {
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    transition: color 0.3s;
+}
+
+.signup-link a:hover {
+    color: #ffffff;
+
+    text-decoration: underline;
+}

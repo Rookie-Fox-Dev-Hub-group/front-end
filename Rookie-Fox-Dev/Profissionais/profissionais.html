@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profissionais - Rookie Fox Dev Hub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Protest+Guerrilla&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="profissionais.css">
+
+    <script defer src="profissionais.js"></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="topbar">
+
+        <button class="menu-toggle" onclick="openSideMenu()" aria-label="Abrir menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <h1 class="logo">ROOKIE FOX DEV HUB</h1>
+
+        <div class="search-box">
+            <input
+                id="buscaNome"
+                type="search"
+                placeholder="Pesquisar profissionais..."
+                aria-label="Pesquisar profissionais">
+        </div>
+
+        <nav class="menu">
+            <button class="btn-nav Usuarios" onclick="window.location.href='../Usuario/user.html'">
+                Usuários
+            </button>
+
+            <button class="btn-nav" onclick="window.location.href='../Perfil/PerfilUser/perfil.html'">
+                Perfil
+            </button>
+        </nav>
+
+    </header>
+
+    <!-- Menu lateral -->
+    <aside id="sideMenu" class="side-menu">
+
+        <h2>Menu</h2>
+
+        <button onclick="window.location.href='../Usuario/user.html'">
+            <i class="fa-solid fa-users"></i>
+            Usuários
+        </button>
+
+        <button onclick="window.location.href='../Perfil/PerfilUser/perfil.html'">
+            <i class="fa-solid fa-user"></i>
+            Perfil
+        </button>
+
+        <button onclick="window.location.href='../SistemadeAmigos/amigos.html'">
+            <i class="fa-solid fa-user-group"></i>
+            Amigos
+        </button>
+
+        <button onclick="window.location.href='../Rank/rank.html'">
+            <i class="fa-solid fa-trophy"></i>
+            Rank
+        </button>
+
+        <button onclick="window.location.href='../Projetos/ProjetosMain/projetos.html'">
+            <i class="fa-solid fa-folder"></i>
+            Projetos
+        </button>
+
+        <button onclick="window.location.href='../Profissionais/profissionais.html'">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Profissionais
+        </button>
+
+        <button onclick="window.location.href='../Projetos/Comunidade/comunidade.html'">
+            <i class="fa-solid fa-globe"></i>
+            Projetos da Comunidade
+        </button>
+
+        <button onclick="window.location.href='../Vagas/vagas.html'">
+            <i class="fa-solid fa-briefcase"></i>
+            Vagas
+        </button>
+
+        <button onclick="sair()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Sair
+        </button>
+
+    </aside>
+
+    <div id="sideOverlay" class="side-overlay" onclick="closeSideMenu()"></div>
+
+    <!-- Conteúdo principal -->
+    <main class="professionals-page">
+
+        <section class="page-heading">
+
+            <div>
+                <span class="eyebrow">
+                    <i class="fa-solid fa-users"></i>
+                    Comunidade
+                </span>
+
+                <h2>Encontre profissionais</h2>
+
+                <p>Conheça pessoas, encontre habilidades e descubra parceiros para seus projetos.</p>
+            </div>
+
+        </section>
+
+        <!-- Filtros -->
+        <section class="filters-container">
+
+            <div class="filter-item">
+                <label for="filtroArea">Área de atuação</label>
+
+                <select id="filtroArea">
+                    <option value="">Todas as áreas</option>
+                    <option value="Desenvolvimento Front-end">Desenvolvimento Front-end</option>
+                    <option value="Desenvolvimento Back-end">Desenvolvimento Back-end</option>
+                    <option value="Desenvolvimento Full Stack">Desenvolvimento Full Stack</option>
+                    <option value="Banco de Dados">Banco de Dados</option>
+                    <option value="Redes">Redes</option>
+                    <option value="Suporte de TI">Suporte de TI</option>
+                    <option value="UX/UI Design">UX/UI Design</option>
+                    <option value="Segurança da Informação">Segurança da Informação</option>
+                    <option value="Análise de Sistemas">Análise de Sistemas</option>
+                    <option value="Outra">Outra</option>
+                </select>
+            </div>
+
+            <div class="filter-item">
+                <label for="filtroHabilidade">Habilidade</label>
+
+                <input
+                    type="text"
+                    id="filtroHabilidade"
+                    placeholder="Ex.: Java, SQL, HTML...">
+            </div>
+
+            <button type="button" id="limparFiltros" class="btn-primary">
+                <i class="fa-solid fa-rotate-left"></i>
+                Limpar filtros
+            </button>
+
+        </section>
+
+        <!-- Resultados -->
+        <section class="results-section">
+
+            <div class="results-header">
+                <div>
+                    <h2>Profissionais da comunidade</h2>
+                    <p id="contadorResultados">Carregando profissionais...</p>
+                </div>
+
+                <div class="results-sort">
+                    <label for="ordenacao">Ordenar por</label>
+
+                    <select id="ordenacao">
+                        <option value="nome">Nome</option>
+                        <option value="area">Área de atuação</option>
+                    </select>
+                </div>
+            </div>
+
+            <section class="professional-grid" id="listaProfissionais"></section>
+
+            <div class="empty-state" id="estadoVazio">
+                <i class="fa-solid fa-user-magnifying-glass"></i>
+                <h3>Nenhum profissional encontrado</h3>
+                <p>Tente alterar os termos da busca ou remover alguns filtros.</p>
+
+                <button type="button" id="limparBuscaVazia" class="btn-primary">
+                    Limpar busca
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

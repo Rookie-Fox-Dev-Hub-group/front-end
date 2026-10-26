@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Perfil - Rookie Fox Dev Hub</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Protest+Guerrilla&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="perfil.css">
+
+<script defer src="perfil.js"></script>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+<button
+    class="menu-toggle"
+    onclick="openSideMenu()">
+
+    <i class="fa-solid fa-bars"></i>
+
+</button>
+
+<h1 class="logo">
+    ROOKIE FOX DEV HUB
+</h1>
+
+<div class="search-box">
+
+    <input
+        type="text"
+        placeholder="Pesquisar perfil...">
+
+</div>
+
+<nav class="menu">
+
+    <!-- Sistema de Amigos congelado por enquanto
+    <button
+        class="btn-nav"
+        onclick="window.location.href='../../SistemadeAmigos/amigos.html'">
+
+        Amigos
+
+    </button>
+    -->
+
+    <button
+        class="btn-nav pro"
+        onclick="window.location.href='../../Projetos/ProjetosMain/projetos.html'">
+
+        Projetos
+
+    </button>
+
+    <button
+        class="btn-nav"
+        id="btnPerfilNav"
+        onclick="window.location.href='../../Usuario/user.html'">
+
+        Usuário
+
+    </button>
+
+</nav>
+
+</header>
+
+
+<div
+    id="sideMenu"
+    class="side-menu">
+
+<h2>
+    Menu
+</h2>
+
+<button
+    onclick="window.location.href='../../Usuario/user.html'">
+
+    <i class="fa-solid fa-users"></i>
+
+    Usuários
+
+</button>
+
+<button
+    class="active-menu">
+
+    <i class="fa-solid fa-user"></i>
+
+    Perfil
+
+</button>
+
+
+<!-- Sistema de Amigos congelado por enquanto
+
+<button
+    onclick="window.location.href='../../SistemadeAmigos/amigos.html'">
+
+    <i class="fa-solid fa-user-group"></i>
+
+    Amigos
+
+</button>
+
+-->
+
+
+<!-- Sistema de Rank congelado por enquanto
+
+<button
+    onclick="window.location.href='../../Rank/rank.html'">
+
+    <i class="fa-solid fa-trophy"></i>
+
+    Rank
+
+</button>
+
+-->
+
+
+<button
+    onclick="window.location.href='../../Projetos/ProjetosMain/projetos.html'">
+
+    <i class="fa-solid fa-folder"></i>
+
+    Projetos
+
+</button>
+
+<button onclick="window.location.href='../../../Profissionais/profissionais.html'">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Profissionais
+        
+    </button>
+
+<button
+    onclick="window.location.href='../../Projetos/Comunidade/comunidade.html'">
+
+    <i class="fa-solid fa-globe"></i>
+
+    Projetos da Comunidade
+
+</button>
+
+<button
+    onclick="window.location.href='../../Vagas/vagas.html'">
+
+    <i class="fa-solid fa-briefcase"></i>
+
+    Vagas
+
+</button>
+
+<button onclick="sair()">
+
+    <i class="fa-solid fa-right-from-bracket"></i>
+
+    Sair
+
+</button>
+
+</div>
+
+
+<div
+    id="sideOverlay"
+    class="side-overlay"
+    onclick="closeSideMenu()">
+
+</div>
+
+
+<main class="perfil-page">
+
+<section class="perfil-card">
+
+<div class="perfil-header"></div>
+
+<div class="perfil-avatar">
+
+    <img
+        id="fotoPerfilUsuario"
+        src="../../img/userperfil-removebg-preview-removebg-preview.png"
+        alt="Foto de perfil">
+
+</div>
+
+<div class="perfil-body">
+
+    <span class="perfil-badge">
+        Meu Perfil
+    </span>
+
+    <h2 id="nomePerfil">
+        Carregando...
+    </h2>
+
+    <p
+        id="areaPerfil"
+        class="perfil-role">
+
+        Carregando...
+
+    </p>
+
+
+    <div class="perfil-info">
+
+        <div>
+
+            <span>
+                Email
+            </span>
+
+            <strong id="emailPerfil">
+                Carregando...
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>
+                Localização
+            </span>
+
+            <strong>
+                Brasil
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>
+                Nível
+            </span>
+
+            <strong id="nivelPerfil">
+                Nível 1
+            </strong>
+
+        </div>
+
+        <!-- Ranking congelado por enquanto
+
+        <div>
+
+            <span>
+                Ranking
+            </span>
+
+            <strong id="rankingPerfil">
+                --
+            </strong>
+
+        </div>
+
+        -->
+
+    </div>
+
+
+    <div class="profile-stats">
+
+        <div>
+
+            <strong id="projetosCount">
+                0
+            </strong>
+
+            <span>
+                Projetos
+            </span>
+
+        </div>
+
+        <div>
+
+            <strong id="amigosCount">
+                0
+            </strong>
+
+            <span>
+                Amigos
+            </span>
+
+        </div>
+
+        <div>
+
+            <strong id="curtidasCount">
+                0
+            </strong>
+
+            <span>
+                Curtidas
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Sistema de XP congelado por enquanto
+
+    <div class="xp-area">
+
+        <div class="xp-header">
+
+            <span>
+                XP do Perfil
+            </span>
+
+            <strong id="nivelXp">
+                Nível 1 · 0 / 200 XP
+            </strong>
+
+        </div>
+
+        <div class="xp-bar">
+
+            <div
+                class="xp-fill"
+                id="xpFill">
+            </div>
+
+        </div>
+
+    </div>
+
+    -->
+
+
+    <div class="about-area">
+
+        <h3>
+
+            <i class="fa-solid fa-address-card"></i>
+
+            Sobre mim
+
+        </h3>
+
+        <p id="sobrePerfil">
+            Carregando...
+        </p>
+
+    </div>
+
+
+    <div class="skills-area">
+
+        <h3>
+
+            <i class="fa-solid fa-code"></i>
+
+            Tecnologias
+
+        </h3>
+
+        <div
+            id="habilidadesLista"
+            class="skills-list">
+
+        </div>
+
+    </div>
+
+
+    <div class="skills-area">
+
+        <h3>
+
+            <i class="fa-solid fa-bullseye"></i>
+
+            Áreas de interesse
+
+        </h3>
+
+        <div
+            id="interessesLista"
+            class="skills-list">
+
+        </div>
+
+    </div>
+
+
+    <div class="about-area">
+
+        <h3>
+
+            <i class="fa-solid fa-briefcase"></i>
+
+            Experiências
+
+        </h3>
+
+        <p id="experienciasPerfil">
+            Carregando...
+        </p>
+
+    </div>
+
+
+    <!--
+    ==================================================
+    SISTEMA DE CONQUISTAS CONGELADO
+    ==================================================
+
+    Mantido comentado para uso futuro.
+
+    <div class="badges-area">
+
+        <h3>
+
+            <i class="fa-solid fa-trophy"></i>
+
+            Conquistas
+
+        </h3>
+
+        <div class="badges-list">
+
+            <div class="achievement-card unlocked">
+
+                <div class="achievement-icon">
+
+                    <i class="fa-solid fa-trophy"></i>
+
+                </div>
+
+                <div class="achievement-info">
+
+                    <strong>
+                        Novato
+                    </strong>
+
+                    <span>
+                        Entrou para a Rookie Fox Dev Hub
+                    </span>
+
+                    <small>
+                        Desbloqueada
+                    </small>
+
+                </div>
+
+            </div>
+
+            <div
+                class="achievement-card"
+                id="conquistaPrimeiroProjeto">
+
+                <div class="achievement-icon">
+
+                    <i class="fa-solid fa-trophy"></i>
+
+                </div>
+
+                <div class="achievement-info">
+
+                    <strong>
+                        Primeiro Projeto
+                    </strong>
+
+                    <span>
+                        Crie seu primeiro projeto
+                    </span>
+
+                    <small id="statusPrimeiroProjeto">
+                        Bloqueada
+                    </small>
+
+                </div>
+
+            </div>
+
+            <div
+                class="achievement-card"
+                id="conquistaNivel">
+
+                <div class="achievement-icon">
+
+                    <i class="fa-solid fa-trophy"></i>
+
+                </div>
+
+                <div class="achievement-info">
+
+                    <strong>
+                        Subiu de Nível
+                    </strong>
+
+                    <span>
+                        Alcance o nível 2
+                    </span>
+
+                    <small id="statusNivel">
+                        Bloqueada
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    -->
+
+
+    <div class="goals-area">
+
+        <h3>
+
+            <i class="fa-solid fa-flag"></i>
+
+            Objetivos
+
+        </h3>
+
+        <ul id="objetivosLista">
+
+            <li>
+                Carregando...
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <div class="activity-area">
+
+        <h3>
+
+            <i class="fa-solid fa-clock"></i>
+
+            Atividade recente
+
+        </h3>
+
+        <ul id="atividadeLista">
+
+            <li>
+                Nenhuma atividade registrada.
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <div class="featured-project">
+
+        <h3>
+
+            <i class="fa-solid fa-folder-open"></i>
+
+            Meus Projetos
+
+        </h3>
+
+        <h4 id="projetoDestaqueNome">
+            Nenhum projeto
+        </h4>
+
+        <p id="projetoDestaqueDescricao">
+
+            Crie seu primeiro projeto para
+            aparecer aqui.
+
+        </p>
+
+        <div class="project-actions">
+
+            <button
+                class="like-btn"
+                id="heartBtn">
+
+                <i class="fa-solid fa-heart"></i>
+
+                <span id="heartCount">
+                    0
+                </span>
+
+            </button>
+
+            <button
+                class="like-btn"
+                id="thumbBtn">
+
+                <i class="fa-solid fa-thumbs-up"></i>
+
+                <span id="thumbCount">
+                    0
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <button
+        class="btn-primary"
+        id="btnEditarPerfil"
+        onclick="window.location.href='../EditarPerfil/editarPerfil.html'">
+
+        <i class="fa-solid fa-pen"></i>
+
+        Editar Perfil
+
+    </button>
+
+
+    <button
+        class="btn-primary"
+        id="btnProjetosPerfil">
+
+        <i class="fa-solid fa-folder-open"></i>
+
+        Meus Projetos
+
+    </button>
+
+</div>
+
+</section>
+
+</main>
+
+
+<div
+    id="projectsPanel"
+    class="user-panel">
+
+<div class="user-panel-content">
+
+    <h2>
+        Meus Projetos
+    </h2>
+
+    <ul id="meusProjetosLista">
+    </ul>
+
+    <button
+        onclick="closeProjects()"
+        class="btn-primary">
+
+        Fechar
+
+    </button>
+
+</div>
+
+</div>
+
+
+</body>
+
+</html>

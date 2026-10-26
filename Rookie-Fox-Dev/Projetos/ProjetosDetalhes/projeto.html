@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Detalhes do Projeto - Rookie Fox Dev Hub</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Protest+Guerrilla&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="projeto.css">
+
+<script defer src="projeto.js"></script>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+<button
+    class="menu-toggle"
+    onclick="openSideMenu()"
+    aria-label="Abrir menu">
+
+    <i class="fa-solid fa-bars"></i>
+
+</button>
+
+<h1 class="logo">
+    ROOKIE FOX DEV HUB
+</h1>
+
+<div class="search-box">
+
+    <input
+        id="projectSearch"
+        type="search"
+        placeholder="Pesquisar projetos..."
+        aria-label="Pesquisar projetos">
+
+</div>
+
+<nav class="menu">
+
+    <!-- <button
+        class="btn-nav"
+        onclick="window.location.href='../../SistemadeAmigos/amigos.html'">
+
+        Amigos
+
+    </button> -->
+
+    <button
+        class="btn-nav Usuarios"
+        onclick="window.location.href='../../Usuario/user.html'">
+
+        Usuários
+
+    </button>
+
+    <button
+        class="btn-nav"
+        onclick="window.location.href='../../Perfil/PerfilUser/perfil.html'">
+
+        Perfil
+
+    </button>
+
+</nav>
+
+</header>
+
+<aside
+    id="sideMenu"
+    class="side-menu">
+
+<h2>
+    Menu
+</h2>
+
+<button
+    onclick="window.location.href='../../Usuario/user.html'">
+
+    <i class="fa-solid fa-users"></i>
+
+    Usuários
+
+</button>
+
+<button
+    onclick="window.location.href='../../Perfil/PerfilUser/perfil.html'">
+
+    <i class="fa-solid fa-user"></i>
+
+    Perfil
+
+</button>
+
+<button
+    onclick="window.location.href='../../SistemadeAmigos/amigos.html'">
+
+    <i class="fa-solid fa-user-group"></i>
+
+    Amigos
+
+</button>
+
+<button
+    onclick="window.location.href='../../Rank/rank.html'">
+
+    <i class="fa-solid fa-trophy"></i>
+
+    Rank
+
+</button>
+
+<button
+    class="active-menu"
+    onclick="window.location.href='../ProjetosMain/projetos.html'">
+
+    <i class="fa-solid fa-folder"></i>
+
+    Projetos
+
+</button>
+
+<button onclick="window.location.href='../../../Profissionais/profissionais.html'">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Profissionais
+        
+    </button>
+
+<button
+    onclick="window.location.href='../Comunidade/comunidade.html'">
+
+    <i class="fa-solid fa-globe"></i>
+
+    Projetos da Comunidade
+
+</button>
+
+<button onclick="window.location.href='../../Vagas/vagas.html'">
+
+    <i class="fa-solid fa-briefcase"></i>
+
+    Vagas
+
+</button>
+
+<button onclick="window.location.href='../../Login_Cadastro/Login/index.html'">
+
+    <i class="fa-solid fa-right-from-bracket"></i>
+
+    Sair
+
+</button>
+
+</aside>
+
+<div
+    id="sideOverlay"
+    class="side-overlay"
+    onclick="closeSideMenu()">
+</div>
+
+<main class="project-page">
+
+
+<div class="page-actions">
+
+    <button
+        class="back-btn"
+        id="voltarBtn">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Voltar para projetos
+
+    </button>
+
+    <button
+        class="share-btn"
+        id="compartilharBtn">
+
+        <i class="fa-solid fa-share-nodes"></i>
+
+        Compartilhar
+
+    </button>
+
+</div>
+
+
+<section
+    class="project-container"
+    id="projectContainer">
+
+    <header class="project-header">
+
+        <div class="project-header-top">
+
+            <div
+                class="project-icon"
+                id="projectIcon">
+
+                <i class="fa-solid fa-folder"></i>
+
+            </div>
+
+            <div class="project-category">
+
+                <span id="projectCategory">
+                    Projeto
+                </span>
+
+                <small id="projectXp">
+                    +100 XP
+                </small>
+
+            </div>
+
+        </div>
+
+        <h1 id="projectName">
+            Carregando projeto...
+        </h1>
+
+        <div class="project-creator">
+
+            <i class="fa-solid fa-user"></i>
+
+            <span>
+                Criado por
+            </span>
+
+            <strong id="projectCreator">
+                -
+            </strong>
+
+        </div>
+
+    </header>
+
+    <div class="project-content">
+
+        <section class="content-section">
+
+            <div class="section-title">
+
+                <i class="fa-solid fa-align-left"></i>
+
+                <h2>
+                    Sobre o projeto
+                </h2>
+
+            </div>
+
+            <p
+                class="project-description"
+                id="projectDescription">
+            </p>
+
+        </section>
+
+        <section class="content-section">
+
+            <div class="section-title">
+
+                <i class="fa-solid fa-code"></i>
+
+                <h2>
+                    Tecnologias
+                </h2>
+
+            </div>
+
+            <div
+                class="technologies"
+                id="projectTechnologies">
+            </div>
+
+        </section>
+
+        <section class="content-section">
+
+            <div class="section-title">
+
+                <i class="fa-solid fa-briefcase"></i>
+
+                <h2>
+                    Informações da oportunidade
+                </h2>
+
+            </div>
+
+            <div class="info-grid">
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+
+                        <i class="fa-solid fa-laptop"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Modalidade
+                        </span>
+
+                        <strong id="projectModalidade">
+                            Não informado
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+
+                        <i class="fa-solid fa-money-bill-wave"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Remuneração
+                        </span>
+
+                        <strong id="projectRemuneracao">
+                            Não informado
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+
+                        <i class="fa-solid fa-users"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Vagas
+                        </span>
+
+                        <strong id="projectVagas">
+                            Não informado
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section
+            class="content-section"
+            id="funcoesSection">
+
+            <div class="section-title">
+
+                <i class="fa-solid fa-user-gear"></i>
+
+                <h2>
+                    Funções do projeto
+                </h2>
+
+            </div>
+
+            <div
+                class="funcoes-list"
+                id="funcoesList">
+            </div>
+
+        </section>
+
+        <section
+            class="content-section"
+            id="participantesSection">
+
+            <div class="section-title">
+
+                <i class="fa-solid fa-users"></i>
+
+                <h2>
+                    Pessoas no projeto
+                </h2>
+
+            </div>
+
+            <div
+                class="participantes-list"
+                id="participantesList">
+            </div>
+
+        </section>
+
+        <section
+            class="content-section"
+            id="candidaturasSection">
+
+            <div class="section-title">
+
+                <i class="fa-solid fa-user-check"></i>
+
+                <h2>
+                    Candidaturas
+                </h2>
+
+            </div>
+
+            <div
+                class="candidaturas-list"
+                id="candidaturasList">
+            </div>
+
+        </section>
+
+        <section
+            class="content-section links-section"
+            id="linksSection">
+
+            <div class="section-title">
+
+                <i class="fa-solid fa-link"></i>
+
+                <h2>
+                    Links do projeto
+                </h2>
+
+            </div>
+
+            <div
+                class="project-links"
+                id="projectLinks">
+            </div>
+
+        </section>
+
+        <section class="project-footer">
+
+            <div class="project-status">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span id="projectStatus">
+                    Projeto disponível
+                </span>
+
+            </div>
+
+            <button
+                class="participate-btn"
+                id="participateBtn">
+
+                <i class="fa-solid fa-hand"></i>
+
+                Participar do projeto
+
+            </button>
+
+        </section>
+
+    </div>
+
+</section>
+
+<section
+    class="not-found"
+    id="notFound">
+
+    <div class="not-found-icon">
+
+        <i class="fa-solid fa-folder-open"></i>
+
+    </div>
+
+    <h2>
+        Projeto não encontrado
+    </h2>
+
+    <p>
+        Esse projeto não existe ou foi removido.
+    </p>
+
+    <button
+        onclick="window.location.href='../ProjetosMain/projetos.html'">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Voltar para projetos
+
+    </button>
+
+</section>
+
+</main>
+
+<div
+    id="mensagem"
+    class="mensagem">
+</div>
+
+<div class="share-modal" id="shareModal" style="display: none;">
+    <div class="share-modal-content">
+
+        <button class="share-close" id="fecharCompartilhamento" aria-label="Fechar">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h2>Compartilhar projeto</h2>
+        <p>Compartilhe seu projeto ou convide alguém para colaborar.</p>
+
+        <div class="share-options">
+            <button type="button" id="copiarLinkBtn">
+                <i class="fa-solid fa-link"></i>
+                Copiar link
+            </button>
+
+            <button type="button" id="whatsappBtn">
+                <i class="fa-brands fa-whatsapp"></i>
+                WhatsApp
+            </button>
+
+            <button type="button" id="compartilharNativoBtn">
+                <i class="fa-solid fa-share-nodes"></i>
+                Outras opções
+            </button>
+        </div>
+
+        <div class="invite-section">
+            <h3>Convidar colaborador</h3>
+
+            <input
+                type="text"
+                id="usuarioConvite"
+                placeholder="Nome ou e-mail do usuário"
+            >
+
+            <button type="button" id="convidarUsuarioBtn">
+                Enviar convite
+            </button>
+        </div>
+
+    </div>
+</div>
+
+</body>
+
+</html>

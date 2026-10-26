@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Editar Perfil - Rookie Fox Dev Hub</title>
+
+    <!-- Fontes -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Protest+Guerrilla&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="editarPerfil.css">
+
+    <!-- JavaScript -->
+
+    <script defer src="editarPerfil.js"></script>
+</head>
+
+<body>
+
+    <!-- Barra superior -->
+
+    <header class="topbar">
+
+        <button
+            class="menu-toggle"
+            onclick="openSideMenu()">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+        <h1 class="logo">
+            ROOKIE FOX DEV HUB
+        </h1>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                placeholder="Pesquisar perfil...">
+
+        </div>
+
+        <nav class="menu">
+
+            <!-- <button
+                class="btn-nav"
+                onclick="window.location.href='../SistemadeAmigos/amigos.html'">
+
+                Amigos
+
+            </button> -->
+
+            <button
+                class="btn-nav Projetos"
+                onclick="window.location.href='../Projetos/ProjetosMain/projetos.html'">
+
+                Projetos
+
+            </button>
+
+            <button
+                class="btn-nav"
+                id="btnPerfilNav"
+                onclick="window.location.href='../Perfil/PerfilUser/perfil.html'">
+
+                Perfil
+
+            </button>
+
+        </nav>
+
+    </header>
+
+    <!-- Menu lateral -->
+
+    <div
+        id="sideMenu"
+        class="side-menu">
+
+        <h2>
+            Menu
+        </h2>
+
+        <button
+            onclick="window.location.href='../Usuario/user.html'">
+
+            <i class="fa-solid fa-users"></i>
+
+            Usuários
+
+        </button>
+
+        <button
+            onclick="window.location.href='../PerfilUser/perfil.html'">
+
+            <i class="fa-solid fa-user"></i>
+
+            Perfil
+
+        </button>
+
+        <button
+            onclick="window.location.href='../SistemadeAmigos/amigos.html'">
+
+            <i class="fa-solid fa-user-group"></i>
+
+            Amigos
+
+        </button>
+
+        <!-- <button
+            onclick="window.location.href='../Rank/rank.html'">
+
+            <i class="fa-solid fa-trophy"></i>
+
+            Rank
+
+        </button> -->
+
+        <button
+            onclick="window.location.href='../Projetos/ProjetosMain/projetos.html'">
+
+            <i class="fa-solid fa-folder"></i>
+
+            Projetos
+
+        </button>
+
+        <button onclick="window.location.href='../../../Profissionais/profissionais.html'">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Profissionais
+        
+    </button>
+
+        <button onclick="window.location.href='../../Projetos/Comunidade/comunidade.html'">
+            <i class="fa-solid fa-globe"></i>
+            Projetos da Comunidade
+        </button>
+
+        <button onclick="window.location.href='../../Vagas/vagas.html'">
+            <i class="fa-solid fa-briefcase"></i>
+            Vagas
+        </button>
+
+        <button onclick="window.location.href='../../Login_Cadastro/Login/index.html'">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Sair
+
+        </button>
+
+    </div>
+
+    <!-- Fundo do menu -->
+
+    <div
+        id="sideOverlay"
+        class="side-overlay"
+        onclick="closeSideMenu()">
+    </div>
+
+    <!-- Conteúdo -->
+
+    <main class="editar-perfil-page">
+
+        <section class="editar-perfil-card">
+
+            <span class="perfil-badge">
+                Configurações
+            </span>
+
+            <h2>
+                Editar Perfil
+            </h2>
+
+            <p class="descricao">
+                Atualize suas informações profissionais e mantenha seu perfil atualizado.
+            </p>
+
+            <form id="editarPerfilForm">
+
+                <!-- Foto -->
+
+                <div class="form-group foto-group">
+
+                    <label for="fotoPerfil">
+
+                        <i class="fa-solid fa-camera"></i>
+
+                        Foto de perfil
+
+                    </label>
+
+                    <div class="foto-preview">
+
+                        <img
+                            id="previewFoto"
+                            src="../../img/userperfil-removebg-preview-removebg-preview.png"
+                            alt="Prévia da foto">
+
+                    </div>
+
+                    <input
+                        type="file"
+                        id="fotoPerfil"
+                        accept="image/*">
+
+                    <label
+                        for="fotoPerfil"
+                        class="btn-arquivo">
+
+                        <i class="fa-solid fa-upload"></i>
+
+                        Escolher arquivo
+
+                    </label>
+
+                    <span
+                        id="nomeArquivo"
+                        class="nome-arquivo">
+
+                        Nenhum arquivo escolhido
+
+                    </span>
+
+                    <small>
+                        Escolha uma nova foto para o seu perfil.
+                    </small>
+
+                </div>
+
+                <!-- Sobre -->
+
+                <div class="form-group">
+
+                    <label for="sobre">
+
+                        <i class="fa-solid fa-address-card"></i>
+
+                        Sobre mim
+
+                    </label>
+
+                    <textarea
+                        id="sobre"
+                        rows="5"
+                        placeholder="Conte um pouco sobre você..."></textarea>
+
+                </div>
+
+                <!-- Habilidades -->
+
+                <div class="form-group">
+
+                    <label for="habilidades">
+
+                        <i class="fa-solid fa-code"></i>
+
+                        Habilidades e tecnologias
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="habilidades"
+                        placeholder="Ex: Java, HTML, CSS, JavaScript, MySQL">
+
+                    <small>
+                        Separe as habilidades por vírgula.
+                    </small>
+
+                </div>
+
+                <!-- Interesses -->
+
+                <div class="form-group">
+
+                    <label for="interesses">
+
+                        <i class="fa-solid fa-bullseye"></i>
+
+                        Áreas de interesse
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="interesses"
+                        placeholder="Ex: Backend, Frontend, Games">
+
+                    <small>
+                        Separe as áreas por vírgula.
+                    </small>
+
+                </div>
+
+                <!-- Experiências -->
+
+                <div class="form-group">
+
+                    <label for="experiencias">
+
+                        <i class="fa-solid fa-briefcase"></i>
+
+                        Experiências
+
+                    </label>
+
+                    <textarea
+                        id="experiencias"
+                        rows="5"
+                        placeholder="Conte sobre seus estudos, trabalhos ou projetos..."></textarea>
+
+                </div>
+
+                <!-- Objetivos -->
+
+                <div class="form-group">
+
+                    <label for="objetivos">
+
+                        <i class="fa-solid fa-flag"></i>
+
+                        Objetivos profissionais
+
+                    </label>
+
+                    <textarea
+                        id="objetivos"
+                        rows="4"
+                        placeholder="Conte quais são seus objetivos profissionais..."></textarea>
+
+                </div>
+
+                <!-- Botões -->
+
+                <div class="form-buttons">
+
+                    <button
+                        type="button"
+                        class="btn-secondary"
+                        onclick="window.location.href='../PerfilUser/perfil.html'">
+
+                        Cancelar
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn-primary">
+
+                        <i class="fa-solid fa-save"></i>
+
+                        Salvar alterações
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

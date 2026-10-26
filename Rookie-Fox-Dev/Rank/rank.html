@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rank - Rookie Fox Dev Hub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Protest+Guerrilla&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="rank.css">
+
+    <script defer src="rank.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <button class="menu-toggle" onclick="openSideMenu()">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <h1 class="logo">
+        ROOKIE FOX DEV HUB
+    </h1>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="rankSearch"
+            placeholder="Pesquisar no ranking...">
+    </div>
+
+    <nav class="menu">
+
+        <!-- <button
+            class="btn-nav"
+            onclick="window.location.href='../SistemadeAmigos/amigos.html'">
+            Amigos
+        </button> -->
+
+        <button
+            class="btn-nav"
+            onclick="window.location.href='../Projetos/ProjetosMain/projetos.html'">
+            Projetos
+        </button>
+
+        <button
+            class="btn-nav"
+            onclick="window.location.href='../Perfil/PerfilUser/perfil.html'">
+            Perfil
+        </button>
+
+    </nav>
+
+</header>
+
+<div id="sideMenu" class="side-menu">
+
+    <h2>Menu</h2>
+
+    <button onclick="window.location.href='../Usuario/user.html'">
+        <i class="fa-solid fa-users"></i>
+        Usuários
+    </button>
+
+    <button onclick="window.location.href='../Perfil/PerfilUser/perfil.html'">
+        <i class="fa-solid fa-user"></i>
+        Perfil
+    </button>
+
+    <button onclick="window.location.href='../SistemadeAmigos/amigos.html'">
+        <i class="fa-solid fa-user-group"></i>
+        Amigos
+    </button>
+
+    <button class="active-menu">
+        <i class="fa-solid fa-trophy"></i>
+        Rank
+    </button>
+
+    <button onclick="window.location.href='../Projetos/ProjetosMain/projetos.html'">
+        <i class="fa-solid fa-folder"></i>
+        Projetos
+    </button>
+
+    <button onclick="window.location.href='../Profissionais/profissionais.html'">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Profissionais
+    </button>
+
+    <button onclick="window.location.href='../../Projetos/Comunidade/comunidade.html'">
+        <i class="fa-solid fa-globe"></i>
+        Projetos da Comunidade
+    </button>
+
+    <button onclick="window.location.href='../Vagas/vagas.html'">
+        <i class="fa-solid fa-briefcase"></i>
+        Vagas
+    </button>
+
+    <button onclick="window.location.href='../../Login_Cadastro/Login/index.html'">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Sair
+    </button>
+
+</div>
+
+<div
+    id="sideOverlay"
+    class="side-overlay"
+    onclick="closeSideMenu()">
+</div>
+
+<main class="rank-page">
+
+    <div class="rank-title">
+
+        <h2>
+            <i class="fa-solid fa-trophy"></i>
+            Ranking Rookie Fox
+        </h2>
+
+        <p>
+            Os desenvolvedores mais ativos da comunidade
+        </p>
+
+    </div>
+
+    <div class="ranking-summary">
+
+        <div class="summary-card">
+            <i class="fa-solid fa-ranking-star"></i>
+
+            <div>
+                <span>Sistema</span>
+                <strong>Pontos de participação</strong>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <i class="fa-solid fa-code"></i>
+
+            <div>
+                <span>Projeto</span>
+                <strong>+100 pts</strong>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <i class="fa-solid fa-comments"></i>
+
+            <div>
+                <span>Comentário</span>
+                <strong>+10 pts</strong>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <i class="fa-solid fa-heart"></i>
+
+            <div>
+                <span>Interação</span>
+                <strong>+2 a +5 pts</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="podium" class="podium"></div>
+
+    <div id="rankingList" class="ranking-list"></div>
+
+    <div id="emptyRank" class="empty-rank">
+
+        <i class="fa-solid fa-trophy"></i>
+
+        <h3>Nenhum usuário no ranking</h3>
+
+        <p>
+            Os usuários aparecerão aqui conforme começarem a participar da comunidade.
+        </p>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>

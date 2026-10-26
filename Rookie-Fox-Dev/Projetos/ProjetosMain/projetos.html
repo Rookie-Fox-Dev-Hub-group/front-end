@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+<title>Projetos - Rookie Fox Dev Hub</title>
+
+<link
+    rel="preconnect"
+    href="https://fonts.googleapis.com">
+
+<link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Protest+Guerrilla&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link
+    rel="stylesheet"
+    href="projetos.css">
+
+<script
+    defer
+    src="projetos.js">
+</script>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+<button
+    class="menu-toggle"
+    onclick="openSideMenu()"
+    aria-label="Abrir menu">
+
+    <i class="fa-solid fa-bars"></i>
+
+</button>
+
+<h1 class="logo">
+    ROOKIE FOX DEV HUB
+</h1>
+
+<div class="search-box">
+
+    <input
+        id="projectSearch"
+        type="search"
+        placeholder="Pesquisar projetos..."
+        aria-label="Pesquisar projetos">
+
+</div>
+
+<nav class="menu">
+
+    <!-- <button
+        class="btn-nav"
+        onclick="window.location.href='../../SistemadeAmigos/amigos.html'">
+
+        Amigos
+
+    </button> -->
+
+    <button
+        class="btn-nav Usuarios"
+        onclick="window.location.href='../../Usuario/user.html'">
+
+        Usuários
+
+    </button>
+
+    <button
+        class="btn-nav"
+        id="btnPerfilNav"
+        onclick="window.location.href='../../Perfil/PerfilUser/perfil.html'">
+
+        Perfil
+
+    </button>
+
+</nav>
+
+</header>
+
+<aside
+    id="sideMenu"
+    class="side-menu">
+
+<h2>
+    Menu
+</h2>
+
+<button
+    onclick="window.location.href='../../Usuario/user.html'">
+
+    <i class="fa-solid fa-users"></i>
+
+    Usuários
+
+</button>
+
+<button
+    onclick="window.location.href='../../Perfil/PerfilUser/perfil.html'">
+
+    <i class="fa-solid fa-user"></i>
+
+    Perfil
+
+</button>
+
+<button
+    onclick="window.location.href='../../SistemadeAmigos/amigos.html'">
+
+    <i class="fa-solid fa-user-group"></i>
+
+    Amigos
+
+</button>
+
+<!-- <button
+    onclick="window.location.href='../../Rank/rank.html'">
+
+    <i class="fa-solid fa-trophy"></i>
+
+    Rank
+
+</button> -->
+
+<button class="active-menu">
+
+    <i class="fa-solid fa-folder"></i>
+
+    Projetos
+
+</button>
+
+<button onclick="window.location.href='../../../Profissionais/profissionais.html'">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Profissionais
+        
+    </button>
+
+<button
+    onclick="window.location.href='../../Projetos/Comunidade/comunidade.html'">
+
+    <i class="fa-solid fa-globe"></i>
+
+    Projetos da Comunidade
+
+</button>
+
+<button onclick="window.location.href='../../Vagas/vagas.html'">
+    <i class="fa-solid fa-briefcase"></i>
+    Vagas
+</button>
+
+<button onclick="window.location.href='../../Login_Cadastro/Login/index.html'">
+
+    <i class="fa-solid fa-right-from-bracket"></i>
+
+    Sair
+
+</button>
+
+</aside>
+
+<div
+    id="sideOverlay"
+    class="side-overlay"
+    onclick="closeSideMenu()">
+</div>
+
+<main class="projects-page">
+
+<section class="page-heading">
+
+    <div>
+
+        <span class="eyebrow">
+
+            <i class="fa-solid fa-folder-open"></i>
+
+            Comunidade
+
+        </span>
+
+        <h2>
+            Meus projetos
+        </h2>
+
+        <p>
+            Explore e gerencie seus projetos de forma eficiente.
+        </p>
+
+    </div>
+
+    <button
+        class="btn-primary"
+        id="ProjetoNovoBtn">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Novo projeto
+
+    </button>
+
+</section>
+
+<div
+    class="filters"
+    role="group"
+    aria-label="Filtrar projetos">
+
+    <button
+        class="filter active"
+        data-filter="Todos">
+
+        Todos
+
+    </button>
+
+    <button
+        class="filter"
+        data-filter="Web">
+
+        Web
+
+    </button>
+
+    <button
+        class="filter"
+        data-filter="Mobile">
+
+        Mobile
+
+    </button>
+
+    <button
+        class="filter"
+        data-filter="Dados">
+
+        Dados
+
+    </button>
+
+</div>
+
+<section
+    class="project-grid"
+    id="projectGrid">
+</section>
+
+<p
+    class="empty-state"
+    id="emptyState">
+
+    Nenhum projeto encontrado.
+
+</p>
+
+</main>
+
+<div
+    id="deleteModal"
+    class="delete-modal">
+
+<div class="delete-modal-content">
+
+    <div class="delete-icon">
+
+        <i class="fa-solid fa-trash"></i>
+
+    </div>
+
+    <h2>
+        Excluir projeto?
+    </h2>
+
+    <p id="deleteMessage">
+        Essa ação irá excluir o projeto.
+    </p>
+
+    <div class="delete-buttons">
+
+        <button
+            id="cancelDeleteBtn"
+            class="delete-cancel">
+
+            Cancelar
+
+        </button>
+
+        <button
+            id="confirmDeleteBtn"
+            class="delete-confirm">
+
+            Excluir
+
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+<div
+    id="mensagemProjeto"
+    class="mensagem-projeto">
+
+Projeto excluído com sucesso!
+
+</div>
+
+</body>
+
+</html>

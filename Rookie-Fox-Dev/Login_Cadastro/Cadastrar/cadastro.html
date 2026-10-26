@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro</title>
+
+    <link rel="stylesheet" href="cadastro.css">
+
+    <script defer src="cadastro.js"></script>
+</head>
+
+<body>
+
+    <div class="header-title">
+
+        <h1>
+            ROOKIE FOX DEV HUB
+        </h1>
+
+    </div>
+
+    <div class="container">
+
+        <div class="cadastro-box">
+
+            <form id="cadastroForm">
+
+                <div class="form-group">
+
+                    <label for="nome">
+                        Nome:
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nome"
+                        placeholder="Digite seu nome"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email:
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Digite seu email"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="senha">
+                        Senha:
+                    </label>
+
+                    <input
+                        type="password"
+                        id="senha"
+                        placeholder="Digite sua senha"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="area">
+                        Qual é sua área?
+                    </label>
+
+                    <select id="area" required>
+
+                        <option value="">
+                            Selecione uma opção
+                        </option>
+
+                        <option value="Estudante">
+                            Estudante
+                        </option>
+
+                        <option value="Designer">
+                            Designer
+                        </option>
+
+                        <option value="Frontend">
+                            Frontend
+                        </option>
+
+                        <option value="Backend">
+                            Backend
+                        </option>
+
+                        <option value="DevOps">
+                            DevOps
+                        </option>
+
+                        <option value="Mobile">
+                            Mobile
+                        </option>
+
+                        <option value="Data Analyst">
+                            Data Analyst
+                        </option>
+
+                        <option value="Suporte TI">
+                            Suporte TI
+                        </option>
+
+                        <option value="Gamer">
+                            Gamer
+                        </option>
+
+                        <option value="Ainda não trabalho na área">
+                            Ainda não trabalho na área
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn-cadastro">
+
+                    Cadastrar
+
+                </button>
+
+                <p class="login-link">
+
+                    Já possui uma conta?
+
+                    <a href="../Login/index.html">
+                        Entrar
+                    </a>
+
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div
+        id="mensagemSucesso"
+        class="mensagem-sucesso">
+
+        Cadastro realizado com sucesso!
+
+    </div>
+
+</body>
+</html>

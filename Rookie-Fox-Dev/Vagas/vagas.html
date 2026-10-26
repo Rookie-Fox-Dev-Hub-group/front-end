@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+<!-- Título da Página -->
+<title>
+    Vagas - Rookie Fox Dev Hub
+</title>
+
+<!-- Fontes e Estilos -->
+<link
+    rel="preconnect"
+    href="https://fonts.googleapis.com">
+
+<link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Protest+Guerrilla&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link
+    rel="stylesheet"
+    href="vagas.css">
+
+<!-- Scripts -->
+<script
+    defer
+    src="vagas.js">
+</script>
+
+</head>
+
+<body>
+
+<!-- Header Superior -->
+<header class="topbar">
+
+<button
+    class="menu-toggle"
+    onclick="openSideMenu()"
+    aria-label="Abrir menu">
+
+    <i class="fa-solid fa-bars"></i>
+
+</button>
+
+<h1 class="logo">
+    ROOKIE FOX DEV HUB
+</h1>
+
+<div class="search-box">
+
+    <input
+        id="vagaSearch"
+        type="search"
+        placeholder="Pesquisar vagas..."
+        aria-label="Pesquisar vagas">
+
+</div>
+
+<nav class="menu">
+
+    <!-- <button
+        class="btn-nav"
+        onclick="window.location.href='../SistemadeAmigos/amigos.html'">
+
+        Amigos
+
+    </button> -->
+
+    <button
+        class="btn-nav Usuarios"
+        onclick="window.location.href='../Usuario/user.html'">
+
+        Usuários
+
+    </button>
+
+    <button
+        class="btn-nav"
+        id="btnPerfilNav"
+        onclick="window.location.href='../Perfil/PerfilUser/perfil.html'">
+
+        Perfil
+
+    </button>
+
+</nav>
+
+</header>
+
+<!-- Menu Lateral -->
+<aside
+    id="sideMenu"
+    class="side-menu">
+
+<h2>
+    Menu
+</h2>
+
+<button
+    onclick="window.location.href='../Usuario/user.html'">
+
+    <i class="fa-solid fa-users"></i>
+
+    Usuários
+
+</button>
+
+<button
+    onclick="window.location.href='../Perfil/PerfilUser/perfil.html'">
+
+    <i class="fa-solid fa-user"></i>
+
+    Perfil
+
+</button>
+
+<button
+    onclick="window.location.href='../SistemadeAmigos/amigos.html'">
+
+    <i class="fa-solid fa-user-group"></i>
+
+    Amigos
+
+</button>
+
+<!-- <button
+    onclick="window.location.href='../Rank/rank.html'">
+
+    <i class="fa-solid fa-trophy"></i>
+
+    Rank
+
+</button> -->
+
+<button
+    onclick="window.location.href='../Projetos/ProjetosMain/projetos.html'">
+
+    <i class="fa-solid fa-folder"></i>
+
+    Projetos
+
+</button>
+
+
+<button onclick="window.location.href='../Profissionais/profissionais.html'">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    
+    Profissionais
+
+</button>
+
+<button
+    onclick="window.location.href='../Projetos/Comunidade/comunidade.html'">
+
+    <i class="fa-solid fa-globe"></i>
+
+    Projetos da Comunidade
+
+</button>
+
+<button
+    class="active-menu">
+
+    <i class="fa-solid fa-briefcase"></i>
+
+    Vagas
+
+</button>
+
+<button onclick="window.location.href='../../Login_Cadastro/Login/index.html'">
+
+    <i class="fa-solid fa-right-from-bracket"></i>
+
+    Sair
+
+</button>
+
+</aside>
+
+<div
+    id="sideOverlay"
+    class="side-overlay"
+    onclick="closeSideMenu()">
+</div>
+
+<!-- Conteúdo Principal -->
+<main class="vagas-page">
+
+<!-- Cabeçalho da Página -->
+<section class="page-heading">
+
+    <div>
+
+        <span class="eyebrow">
+
+            <i class="fa-solid fa-briefcase"></i>
+
+            Oportunidades
+
+        </span>
+
+        <h2>
+            Vagas
+        </h2>
+
+        <p>
+            Encontre oportunidades para participar de projetos da comunidade.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- Área de Filtros -->
+<section class="filters-area">
+
+    <div class="filter-group">
+
+        <label>
+            Remuneração
+        </label>
+
+        <div class="filter-buttons">
+
+            <button
+                class="filter active"
+                data-remuneracao="Todos">
+
+                Todas
+
+            </button>
+
+            <button
+                class="filter"
+                data-remuneracao="Remunerado">
+
+                Remuneradas
+
+            </button>
+
+            <button
+                class="filter"
+                data-remuneracao="Não remunerado">
+
+                Não remuneradas
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="filter-group">
+
+        <label for="areaFilter">
+            Área
+        </label>
+
+        <select id="areaFilter">
+
+            <option value="Todos">
+                Todas as áreas
+            </option>
+
+            <option value="Frontend">
+                Frontend
+            </option>
+
+            <option value="Backend">
+                Backend
+            </option>
+
+            <option value="Desenvolvimento Web">
+                Desenvolvimento Web
+            </option>
+
+            <option value="Desenvolvimento Mobile">
+                Desenvolvimento Mobile
+            </option>
+
+            <option value="Banco de Dados">
+                Banco de Dados
+            </option>
+
+            <option value="Dados">
+                Dados
+            </option>
+
+            <option value="UI/UX">
+                UI/UX
+            </option>
+
+            <option value="QA/Testes">
+                QA/Testes
+            </option>
+
+            <option value="DevOps">
+                DevOps
+            </option>
+
+            <option value="Outra">
+                Outra
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="filter-group">
+
+        <label for="modalidadeFilter">
+            Modalidade
+        </label>
+
+        <select id="modalidadeFilter">
+
+            <option value="Todos">
+                Todas
+            </option>
+
+            <option value="Remoto">
+                Remoto
+            </option>
+
+            <option value="Presencial">
+                Presencial
+            </option>
+
+            <option value="Híbrido">
+                Híbrido
+            </option>
+
+        </select>
+
+    </div>
+
+</section>
+
+<!-- Listagem de Vagas -->
+<section
+    class="jobs-grid"
+    id="jobsGrid">
+</section>
+
+<!-- Estado Vazio -->
+<p
+    class="empty-state"
+    id="emptyState">
+
+    Nenhuma vaga encontrada.
+
+</p>
+
+</main>
+
+</body>
+
+</html>

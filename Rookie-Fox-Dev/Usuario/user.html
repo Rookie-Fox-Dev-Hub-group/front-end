@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rookie Fox Dev Hub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Emblema+One&family=Kenia&family=Palette+Mosaic&family=Protest+Guerrilla&family=Ultra&family=Vast+Shadow&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="user.css">
+    <script defer src="user.js"></script>
+</head>
+<body>
+
+    <header class="topbar">
+        <button class="menu-toggle" onclick="openSideMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <h1 class="logo">ROOKIE FOX DEV HUB</h1>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Pesquisar usuário...">
+        </div>
+
+        <nav class="menu">
+            <button class="btn-nav Projeto" onclick="window.location.href='../Projetos/ProjetosMain/projetos.html'">Projetos</button>
+            <button class="btn-nav" id="btnPerfilNav" onclick="window.location.href='../Perfil/PerfilUser/perfil.html'">Perfil</button>
+        </nav>
+    </header>
+
+    <div id="sideMenu" class="side-menu">
+        <h2>Menu</h2>
+        <button class="active-menu">
+            <i class="fa-solid fa-users"></i> Usuários
+        </button>
+        <button onclick="window.location.href='../Perfil/PerfilUser/perfil.html'">
+            <i class="fa-solid fa-user"></i> Perfil
+        </button>
+        <button onclick="window.location.href='../Projetos/ProjetosMain/projetos.html'">
+            <i class="fa-solid fa-folder"></i> Projetos
+        </button>
+        <button onclick="window.location.href='../Profissionais/profissionais.html'">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Profissionais
+        </button>
+        <button onclick="window.location.href='../Projetos/Comunidade/comunidade.html'">
+            <i class="fa-solid fa-globe"></i> Projetos da Comunidade
+        </button>
+        <button onclick="window.location.href='../Vagas/vagas.html'">
+            <i class="fa-solid fa-briefcase"></i> Vagas
+        </button>
+        <button onclick="sair()">
+            <i class="fa-solid fa-right-from-bracket"></i> Sair
+        </button>
+    </div>
+
+    <div id="sideOverlay" class="side-overlay" onclick="closeSideMenu()"></div>
+
+    <main class="profile-page">
+        <div class="users-title">
+            <h2>Usuários</h2>
+            <p>Explore os membros da Rookie Fox Dev Hub</p>
+        </div>
+
+        <div class="profiles-grid">
+
+            <!-- Amanda Silva -->
+            <section class="profile-card" data-user-id="demo_amanda" data-user-name="Amanda Silva">
+                <div class="profile-header"></div>
+                <div class="profile-avatar">
+                    <img src="../img/userperfil-removebg-preview-removebg-preview.png" alt="Avatar de Amanda Silva">
+                </div>
+                <div class="profile-body">
+                    <span class="profile-badge">Estudante</span>
+                    <h1>Amanda Silva</h1>
+                    <p class="profile-role">Ciência da Computação</p>
+                    <div class="profile-details">
+                        <div>
+                            <span>Email</span>
+                            <strong>amanda@email.com</strong>
+                        </div>
+                        <div>
+                            <span>Localização</span>
+                            <strong>São Paulo - SP</strong>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn-primary" onclick="abrirPerfil('demo_amanda')">Perfil</button>
+                        <button class="btn-secondary" onclick="abrirProjetos('demo_amanda')">Projetos</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lucas Costa -->
+            <section class="profile-card" data-user-id="demo_lucas" data-user-name="Lucas Costa">
+                <div class="profile-header"></div>
+                <div class="profile-avatar">
+                    <img src="../img/userperfil-removebg-preview-removebg-preview.png" alt="Avatar de Lucas Costa">
+                </div>
+                <div class="profile-body">
+                    <span class="profile-badge">Gamer</span>
+                    <h1>Lucas Costa</h1>
+                    <p class="profile-role">Entusiasta de Games</p>
+                    <div class="profile-details">
+                        <div>
+                            <span>Email</span>
+                            <strong>lucas@email.com</strong>
+                        </div>
+                        <div>
+                            <span>Localização</span>
+                            <strong>Rio de Janeiro - RJ</strong>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn-primary" onclick="abrirPerfil('demo_lucas')">Perfil</button>
+                        <button class="btn-secondary" onclick="abrirProjetos('demo_lucas')">Projetos</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mariana Lima -->
+            <section class="profile-card" data-user-id="demo_mariana" data-user-name="Mariana Lima">
+                <div class="profile-header"></div>
+                <div class="profile-avatar">
+                    <img src="../img/userperfil-removebg-preview-removebg-preview.png" alt="Avatar de Mariana Lima">
+                </div>
+                <div class="profile-body">
+                    <span class="profile-badge">Designer</span>
+                    <h1>Mariana Lima</h1>
+                    <p class="profile-role">UI/UX Designer</p>
+                    <div class="profile-details">
+                        <div>
+                            <span>Email</span>
+                            <strong>mariana@email.com</strong>
+                        </div>
+                        <div>
+                            <span>Localização</span>
+                            <strong>Belo Horizonte - MG</strong>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn-primary" onclick="abrirPerfil('demo_mariana')">Perfil</button>
+                        <button class="btn-secondary" onclick="abrirProjetos('demo_mariana')">Projetos</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rafael Souza -->
+            <section class="profile-card" data-user-id="demo_rafael" data-user-name="Rafael Souza">
+                <div class="profile-header"></div>
+                <div class="profile-avatar">
+                    <img src="../img/userperfil-removebg-preview-removebg-preview.png" alt="Avatar de Rafael Souza">
+                </div>
+                <div class="profile-body">
+                    <span class="profile-badge">DevOps</span>
+                    <h1>Rafael Souza</h1>
+                    <p class="profile-role">Infraestrutura</p>
+                    <div class="profile-details">
+                        <div>
+                            <span>Email</span>
+                            <strong>rafael@email.com</strong>
+                        </div>
+                        <div>
+                            <span>Localização</span>
+                            <strong>Porto Alegre - RS</strong>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn-primary" onclick="abrirPerfil('demo_rafael')">Perfil</button>
+                        <button class="btn-secondary" onclick="abrirProjetos('demo_rafael')">Projetos</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bruno Lima -->
+            <section class="profile-card" data-user-id="demo_bruno" data-user-name="Bruno Lima">
+                <div class="profile-header"></div>
+                <div class="profile-avatar">
+                    <img src="../img/userperfil-removebg-preview-removebg-preview.png" alt="Avatar de Bruno Lima">
+                </div>
+                <div class="profile-body">
+                    <span class="profile-badge">Frontend</span>
+                    <h1>Bruno Lima</h1>
+                    <p class="profile-role">React Developer</p>
+                    <div class="profile-details">
+                        <div>
+                            <span>Email</span>
+                            <strong>bruno@email.com</strong>
+                        </div>
+                        <div>
+                            <span>Localização</span>
+                            <strong>Curitiba - PR</strong>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn-primary" onclick="abrirPerfil('demo_bruno')">Perfil</button>
+                        <button class="btn-secondary" onclick="abrirProjetos('demo_bruno')">Projetos</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gabriel Rocha -->
+            <section class="profile-card" data-user-id="demo_gabriel" data-user-name="Gabriel Rocha">
+                <div class="profile-header"></div>
+                <div class="profile-avatar">
+                    <img src="../img/userperfil-removebg-preview-removebg-preview.png" alt="Avatar de Gabriel Rocha">
+                </div>
+                <div class="profile-body">
+                    <span class="profile-badge">Backend</span>
+                    <h1>Gabriel Rocha</h1>
+                    <p class="profile-role">Node.js Developer</p>
+                    <div class="profile-details">
+                        <div>
+                            <span>Email</span>
+                            <strong>gabriel@email.com</strong>
+                        </div>
+                        <div>
+                            <span>Localização</span>
+                            <strong>São Paulo - SP</strong>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn-primary" onclick="abrirPerfil('demo_gabriel')">Perfil</button>
+                        <button class="btn-secondary" onclick="abrirProjetos('demo_gabriel')">Projetos</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Felipe Martins -->
+            <section class="profile-card" data-user-id="demo_felipe" data-user-name="Felipe Martins">
+                <div class="profile-header"></div>
+                <div class="profile-avatar">
+                    <img src="../img/userperfil-removebg-preview-removebg-preview.png" alt="Avatar de Felipe Martins">
+                </div>
+                <div class="profile-body">
+                    <span class="profile-badge">Mobile</span>
+                    <h1>Felipe Martins</h1>
+                    <p class="profile-role">Flutter Developer</p>
+                    <div class="profile-details">
+                        <div>
+                            <span>Email</span>
+                            <strong>felipe@email.com</strong>
+                        </div>
+                        <div>
+                            <span>Localização</span>
+                            <strong>Rio de Janeiro - RJ</strong>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn-primary" onclick="abrirPerfil('demo_felipe')">Perfil</button>
+                        <button class="btn-secondary" onclick="abrirProjetos('demo_felipe')">Projetos</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Juliana Alves -->
+            <section class="profile-card" data-user-id="demo_juliana" data-user-name="Juliana Alves">
+                <div class="profile-header"></div>
+                <div class="profile-avatar">
+                    <img src="../img/userperfil-removebg-preview-removebg-preview.png" alt="Avatar de Juliana Alves">
+                </div>
+                <div class="profile-body">
+                    <span class="profile-badge">Data</span>
+                    <h1>Juliana Alves</h1>
+                    <p class="profile-role">Data Analyst</p>
+                    <div class="profile-details">
+                        <div>
+                            <span>Email</span>
+                            <strong>juliana@email.com</strong>
+                        </div>
+                        <div>
+                            <span>Localização</span>
+                            <strong>Belo Horizonte - MG</strong>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn-primary" onclick="abrirPerfil('demo_juliana')">Perfil</button>
+                        <button class="btn-secondary" onclick="abrirProjetos('demo_juliana')">Projetos</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Marcos Silva -->
+            <section class="profile-card" data-user-id="demo_marcos" data-user-name="Marcos Silva">
+                <div class="profile-header"></div>
+                <div class="profile-avatar">
+                    <img src="../img/userperfil-removebg-preview-removebg-preview.png" alt="Avatar de Marcos Silva">
+                </div>
+                <div class="profile-body">
+                    <span class="profile-badge">AI</span>
+                    <h1>Marcos Silva</h1>
+                    <p class="profile-role">Machine Learning</p>
+                    <div class="profile-details">
+                        <div>
+                            <span>Email</span>
+                            <strong>marcos@email.com</strong>
+                        </div>
+                        <div>
+                            <span>Localização</span>
+                            <strong>Porto Alegre - RS</strong>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn-primary" onclick="abrirPerfil('demo_marcos')">Perfil</button>
+                        <button class="btn-secondary" onclick="abrirProjetos('demo_marcos')">Projetos</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Diego Ramos -->
+            <section class="profile-card" data-user-id="demo_diego" data-user-name="Diego Ramos">
+                <div class="profile-header"></div>
+                <div class="profile-avatar">
+                    <img src="../img/userperfil-removebg-preview-removebg-preview.png" alt="Avatar de Diego Ramos">
+                </div>
+                <div class="profile-body">
+                    <span class="profile-badge">Cloud</span>
+                    <h1>Diego Ramos</h1>
+                    <p class="profile-role">AWS Specialist</p>
+                    <div class="profile-details">
+                        <div>
+                            <span>Email</span>
+                            <strong>diego@email.com</strong>
+                        </div>
+                        <div>
+                            <span>Localização</span>
+                            <strong>Curitiba - PR</strong>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn-primary" onclick="abrirPerfil('demo_diego')">Perfil</button>
+                        <button class="btn-secondary" onclick="abrirProjetos('demo_diego')">Projetos</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Eduarda Lima -->
+            <section class="profile-card" data-user-id="demo_eduarda" data-user-name="Eduarda Lima">
+                <div class="profile-header"></div>
+                <div class="profile-avatar">
+                    <img src="../img/userperfil-removebg-preview-removebg-preview.png" alt="Avatar de Eduarda Lima">
+                </div>
+                <div class="profile-body">
+                    <span class="profile-badge">Support</span>
+                    <h1>Eduarda Lima</h1>
+                    <p class="profile-role">Suporte TI</p>
+                    <div class="profile-details">
+                        <div>
+                            <span>Email</span>
+                            <strong>eduarda@email.com</strong>
+                        </div>
+                        <div>
+                            <span>Localização</span>
+                            <strong>Florianópolis - SC</strong>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn-primary" onclick="abrirPerfil('demo_eduarda')">Perfil</button>
+                        <button class="btn-secondary" onclick="abrirProjetos('demo_eduarda')">Projetos</button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+</html>

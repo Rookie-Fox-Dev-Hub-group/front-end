@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -19,9 +18,7 @@
 </head>
 <body>
 
-    <!-- Header -->
     <header class="topbar">
-
         <button class="menu-toggle" onclick="openSideMenu()" aria-label="Abrir menu">
             <i class="fa-solid fa-bars"></i>
         </button>
@@ -29,9 +26,7 @@
         <h1 class="logo">ROOKIE FOX DEV HUB</h1>
 
         <div class="search-box">
-            <input
-                id="buscaNome"
-                type="search"
+            <input id="buscaNome" type="search"
                 placeholder="Pesquisar profissionais..."
                 aria-label="Pesquisar profissionais">
         </div>
@@ -45,12 +40,9 @@
                 Perfil
             </button>
         </nav>
-
     </header>
 
-    <!-- Menu lateral -->
     <aside id="sideMenu" class="side-menu">
-
         <h2>Menu</h2>
 
         <button onclick="window.location.href='../Usuario/user.html'">
@@ -97,16 +89,13 @@
             <i class="fa-solid fa-right-from-bracket"></i>
             Sair
         </button>
-
     </aside>
 
     <div id="sideOverlay" class="side-overlay" onclick="closeSideMenu()"></div>
 
-    <!-- Conteúdo principal -->
     <main class="professionals-page">
 
         <section class="page-heading">
-
             <div>
                 <span class="eyebrow">
                     <i class="fa-solid fa-users"></i>
@@ -118,11 +107,95 @@
                 <p>Conheça pessoas, encontre habilidades e descubra parceiros para seus projetos.</p>
             </div>
 
+            <button type="button" id="btnCadastrarProfissional"
+                class="btn-cadastrar-profissional">
+                <i class="fa-solid fa-user-plus"></i>
+                Cadastrar profissional
+            </button>
         </section>
 
-        <!-- Filtros -->
-        <section class="filters-container">
+        <div id="modalCadastroProfissional"
+            class="cadastro-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tituloCadastroProfissional"
+            hidden>
 
+            <div class="cadastro-modal-content">
+                <div class="cadastro-modal-header">
+                    <div>
+                        <span class="eyebrow">Comunidade</span>
+                        <h2 id="tituloCadastroProfissional">Cadastro profissional</h2>
+                        <p>Apresente suas habilidades e encontre parceiros para projetos.</p>
+                    </div>
+
+                    <button type="button" id="fecharModalCadastro"
+                        class="fechar-modal" aria-label="Fechar formulário">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <form id="formCadastroProfissional">
+                    <div class="campo-cadastro">
+                        <label for="cadastroArea">Área de atuação *</label>
+                        <select id="cadastroArea" required>
+                            <option value="">Selecione sua área</option>
+                            <option value="Desenvolvimento Front-end">Desenvolvimento Front-end</option>
+                            <option value="Desenvolvimento Back-end">Desenvolvimento Back-end</option>
+                            <option value="Desenvolvimento Full Stack">Desenvolvimento Full Stack</option>
+                            <option value="Banco de Dados">Banco de Dados</option>
+                            <option value="Redes">Redes</option>
+                            <option value="Suporte de TI">Suporte de TI</option>
+                            <option value="UX/UI Design">UX/UI Design</option>
+                            <option value="Segurança da Informação">Segurança da Informação</option>
+                            <option value="Análise de Sistemas">Análise de Sistemas</option>
+                            <option value="Outra">Outra</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-cadastro">
+                        <label for="cadastroSobre">Sobre você *</label>
+                        <textarea id="cadastroSobre" rows="4" maxlength="500"
+                            placeholder="Conte um pouco sobre sua experiência, seus interesses e seus objetivos."
+                            required></textarea>
+                    </div>
+
+                    <div class="campo-cadastro">
+                        <label for="cadastroHabilidades">Habilidades *</label>
+                        <input type="text" id="cadastroHabilidades"
+                            placeholder="Ex.: Python, SQL, HTML"
+                            maxlength="300" required>
+                        <small>Separe as habilidades por vírgulas.</small>
+                    </div>
+
+                    <div class="campo-cadastro">
+                        <label for="cadastroFoto">URL da foto (opcional)</label>
+                        <input type="url" id="cadastroFoto"
+                            placeholder="https://exemplo.com/foto.jpg">
+                        <small>Se deixar vazio, sua foto de perfil atual será mantida.</small>
+                    </div>
+
+                    <p id="mensagemCadastroProfissional"
+                        class="mensagem-cadastro"
+                        role="status"
+                        aria-live="polite"></p>
+
+                    <div class="cadastro-acoes">
+                        <button type="button" id="cancelarCadastro"
+                            class="btn-cancelar-cadastro">
+                            Cancelar
+                        </button>
+
+                        <button type="submit" class="btn-salvar-cadastro">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Salvar perfil
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <section class="filters-container">
             <div class="filter-item">
                 <label for="filtroArea">Área de atuação</label>
 
@@ -143,10 +216,7 @@
 
             <div class="filter-item">
                 <label for="filtroHabilidade">Habilidade</label>
-
-                <input
-                    type="text"
-                    id="filtroHabilidade"
+                <input type="text" id="filtroHabilidade"
                     placeholder="Ex.: Java, SQL, HTML...">
             </div>
 
@@ -154,12 +224,9 @@
                 <i class="fa-solid fa-rotate-left"></i>
                 Limpar filtros
             </button>
-
         </section>
 
-        <!-- Resultados -->
         <section class="results-section">
-
             <div class="results-header">
                 <div>
                     <h2>Profissionais da comunidade</h2>
@@ -168,7 +235,6 @@
 
                 <div class="results-sort">
                     <label for="ordenacao">Ordenar por</label>
-
                     <select id="ordenacao">
                         <option value="nome">Nome</option>
                         <option value="area">Área de atuação</option>
@@ -187,9 +253,7 @@
                     Limpar busca
                 </button>
             </div>
-
         </section>
-
     </main>
 
 </body>

@@ -604,3 +604,460 @@ select {
         align-items: flex-start;
     }
 }
+
+
+/* Botão de cadastro de profissionais */
+.btn-cadastrar-profissional {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 20px;
+    background: #ff765f;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-cadastrar-profissional:hover {
+    background: #ff8b76;
+    transform: translateY(-2px);
+}
+
+.btn-cadastrar-profissional:focus-visible {
+    outline: 2px solid #ffe082;
+    outline-offset: 4px;
+}
+
+@media (max-width: 520px) {
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .btn-cadastrar-profissional {
+        width: 100%;
+    }
+}
+
+/* BOTÃO DE CADASTRO PROFISSIONAL*/
+
+.btn-cadastrar-profissional {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 18px;
+    background: #ff765f;
+    border: 0;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(29, 19, 71, .2);
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .9rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-cadastrar-profissional:hover {
+    background: #ff8b76;
+    transform: translateY(-2px);
+}
+
+.btn-cadastrar-profissional:focus-visible,
+.btn-salvar-cadastro:focus-visible,
+.btn-cancelar-cadastro:focus-visible,
+.fechar-modal:focus-visible {
+    outline: 2px solid #ffe082;
+    outline-offset: 4px;
+}
+
+/*MODAL DE CADASTRO*/
+
+.cadastro-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 7000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(10, 10, 30, .78);
+    backdrop-filter: blur(8px);
+
+    overflow-y: auto;
+}
+
+.cadastro-modal[hidden] {
+    display: none;
+}
+
+.cadastro-modal-content {
+    width: 100%;
+    max-width: 600px;
+    max-height: calc(100vh - 40px);
+
+    overflow-y: auto;
+
+    padding: 28px;
+
+    background: #29294f;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 14px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+
+    color: #fff;
+    animation: aparecerModal .2s ease;
+}
+
+@keyframes aparecerModal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Cabeçalho do modal */
+
+.cadastro-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+.cadastro-modal-header h2 {
+    margin: 14px 0 10px;
+    font-size: 1.7rem;
+    line-height: 1.2;
+}
+
+.cadastro-modal-header p {
+    color: rgba(255, 255, 255, .78);
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+.fechar-modal {
+    flex: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 10px;
+
+    color: #fff;
+    font-size: 1.1rem;
+
+    cursor: pointer;
+    transition: .2s;
+}
+
+.fechar-modal:hover {
+    background: rgba(255, 255, 255, .18);
+    transform: rotate(90deg);
+}
+
+/* CAMPOS DO FORMULÁRIO*/
+
+.campo-cadastro {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    margin-bottom: 20px;
+}
+
+.campo-cadastro label {
+    color: rgba(255, 255, 255, .9);
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.campo-cadastro input,
+.campo-cadastro select,
+.campo-cadastro textarea {
+    width: 100%;
+    min-height: 45px;
+
+    padding: 11px 13px;
+
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 10px;
+
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .9rem;
+
+    outline: none;
+    transition: border-color .2s, background .2s;
+}
+
+.campo-cadastro input:focus,
+.campo-cadastro select:focus,
+.campo-cadastro textarea:focus {
+    border-color: #ffe082;
+    background: rgba(255, 255, 255, .11);
+}
+
+.campo-cadastro input::placeholder,
+.campo-cadastro textarea::placeholder {
+    color: rgba(255, 255, 255, .5);
+}
+
+.campo-cadastro select option {
+    background: #29294f;
+    color: #fff;
+}
+
+.campo-cadastro textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.campo-cadastro small {
+    color: rgba(255, 255, 255, .6);
+    font-size: .78rem;
+    line-height: 1.5;
+}
+
+/*MENSAGENS DO FORMULÁRIO*/
+
+.mensagem-cadastro {
+    margin-bottom: 12px;
+    font-size: .88rem;
+    line-height: 1.5;
+}
+
+.mensagem-cadastro:empty {
+    display: none;
+}
+
+.mensagem-cadastro.erro {
+    color: #ffb4a9;
+}
+
+.mensagem-cadastro.sucesso {
+    color: #b6f2c2;
+}
+
+/*BOTÕES DO MODAL */
+
+.cadastro-acoes {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 25px;
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255, 255, 255, .12);
+}
+
+.btn-cancelar-cadastro,
+.btn-salvar-cadastro {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 43px;
+    padding: 11px 18px;
+
+    border-radius: 10px;
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .88rem;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-cancelar-cadastro {
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .2);
+    color: #fff;
+}
+
+.btn-cancelar-cadastro:hover {
+    background: rgba(255, 255, 255, .17);
+}
+
+.btn-salvar-cadastro {
+    background: #ff765f;
+    border: 0;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(29, 19, 71, .2);
+}
+
+.btn-salvar-cadastro:hover {
+    background: #ff8b76;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 520px) {
+    .btn-cadastrar-profissional {
+        width: 100%;
+    }
+
+    .cadastro-modal {
+        align-items: flex-start;
+        padding: 10px;
+    }
+
+    .cadastro-modal-content {
+        max-height: calc(100vh - 20px);
+        padding: 22px 17px;
+        border-radius: 12px;
+    }
+
+    .cadastro-modal-header h2 {
+        font-size: 1.4rem;
+    }
+
+    .cadastro-acoes {
+        flex-direction: column-reverse;
+    }
+
+    .btn-cancelar-cadastro,
+    .btn-salvar-cadastro {
+        width: 100%;
+    }
+}
+
+
+/* Botão de excluir perfil profissional */
+.delete-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid #e05252;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #e05252;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.delete-profile-btn:hover {
+    background-color: #e05252;
+    color: #ffffff;
+}
+
+/* Organização dos botões no rodapé do card */
+.professional-card-footer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* Menu de opções do card */
+.profile-options {
+    position: relative;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.profile-options-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #b8b8c8;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.profile-options-btn:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.profile-options-menu {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    z-index: 20;
+    min-width: 165px;
+    padding: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    background-color: #242133;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.profile-options-menu[hidden] {
+    display: none;
+}
+
+.profile-delete-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #e76b6b;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.profile-delete-option:hover {
+    background-color: rgba(231, 107, 107, 0.12);
+}
+
